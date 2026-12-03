@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="Portafolio personal de proyectos, tecnología, emprendimiento e inteligencia artificial.">
+<title>Anthony | Portafolio Futurista</title>
+<style>
+:root{--bg:#050b18;--panel:#0b1730;--panel2:#102344;--blue:#36b7ff;--cyan:#72e6ff;--gold:#ffd45a;--text:#eef6ff;--muted:#a8bbd5;--line:rgba(90,190,255,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#102653 0%,transparent 35%),radial-gradient(ellipse at 85% 25%,#09203a 0%,transparent 30%),var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(5,11,24,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0}
+.logo{font-weight:900;letter-spacing:1px;color:var(--cyan);font-size:1.1rem}.logo span{color:var(--gold)}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:.9rem;color:var(--muted)}nav a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:7px 11px;border-radius:9px}
+.hero{min-height:80vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:70px 0}
+.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.04;margin:18px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),#6e9dff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;color:var(--muted);font-size:1.08rem}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;border:1px solid var(--line);transition:.25s}
+.btn.primary{background:linear-gradient(110deg,#168de4,#35c9ff);color:#04101d;border:0;box-shadow:0 0 28px #1aa9ff35}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #37baff40}
+.holo{border:1px solid #3bbcff65;border-radius:24px;background:linear-gradient(145deg,#102447dd,#071225ee);padding:28px;box-shadow:0 0 45px #1b9cff20,inset 0 0 35px #36b7ff0b;position:relative;overflow:hidden}
+.holo:before{content:"";position:absolute;width:220px;height:220px;background:#24aaff20;filter:blur(45px);right:-50px;top:-50px}
+.orb{width:145px;height:145px;border-radius:50%;margin:5px auto 20px;border:2px solid var(--cyan);display:grid;place-items:center;font-size:3rem;color:var(--cyan);box-shadow:0 0 25px #32caff55,inset 0 0 25px #32caff22;animation:pulse 3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 45px #32caff88,inset 0 0 35px #32caff44}}
+.status{text-align:center;color:var(--cyan);font-size:.75rem;letter-spacing:2px}
+.holo h3{text-align:center;margin:10px 0}.holo p{text-align:center;font-size:.9rem}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.metric{padding:14px;border:1px solid var(--line);border-radius:13px;text-align:center;background:#07122588}
+.metric strong{display:block;color:var(--gold);font-size:1.3rem}.metric small{color:var(--muted)}
+section{padding:78px 0}
+.section-head{margin-bottom:30px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem)}.section-head p{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#0d1b35,#081326);border:1px solid var(--line);border-radius:18px;padding:23px;transition:.25s;display:flex;flex-direction:column;min-height:245px}
+.card:hover{transform:translateY(-6px);border-color:#46c6ff88;box-shadow:0 15px 35px #0004}
+.card-icon{font-size:1.8rem;margin-bottom:10px}.card h3{margin-bottom:8px}.card p{color:var(--muted);font-size:.92rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}.tag{font-size:.72rem;color:var(--cyan);border:1px solid var(--line);background:#0c2441;padding:4px 9px;border-radius:30px}
+.card-links{display:flex;gap:12px;font-size:.86rem;font-weight:700;color:var(--cyan);margin-top:6px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{padding:27px;border-radius:18px;background:#0b1730;border:1px solid var(--line)}
+.panel p,.panel li{color:var(--muted)}.panel ul{padding-left:20px;margin-top:12px}
+.quote{font-size:1.35rem;color:var(--cyan);font-weight:700;line-height:1.4}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;background:linear-gradient(110deg,#102b50,#09172d);border:1px solid var(--line);padding:32px;border-radius:22px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#top{position:fixed;bottom:20px;right:20px;background:#22baff;color:#06101b;border:0;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:55px 0}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
+@media(max-width:600px){nav{display:none;position:absolute;top:65px;left:4%;right:4%;padding:18px;background:#081326;border:1px solid var(--line);border-radius:15px;flex-direction:column}nav.open{display:flex}.menu{display:block}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.hero{min-height:auto}section{padding:55px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio">ANTHONY<span>.DROID</span></a>
+    <nav id="nav">
+      <a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero" id="inicio">
+  <div>
+    <div class="eyebrow">Portafolio personal · Tecnología & emprendimiento</div>
+    <h1>Ideas que imaginan.<br><span class="gradient">Proyectos que construyen.</span></h1>
+    <p>Soy Anthony, emprendedor y entusiasta de la tecnología, la inteligencia artificial y la innovación. Exploro ideas, desarrollo proyectos y busco convertir posibilidades del futuro en soluciones reales.</p>
+    <div class="actions">
+      <a class="btn primary" href="#proyectos">Explorar proyectos ↗</a>
+      <a class="btn" href="https://github.com/" target="_blank" rel="noopener">Mi GitHub ↗</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><strong>IA</strong><small>Inteligencia artificial</small></div>
+      <div class="metric"><strong>Tech</strong><small>Innovación</small></div>
+      <div class="metric"><strong>∞</strong><small>Ideas por desarrollar</small></div>
+    </div>
+  </div>
+  <div class="holo">
+    <div class="orb">⌬</div>
+    <div class="status">SISTEMA EN LÍNEA · CONCEPTO FUTURISTA</div>
+    <h3>Bienvenido a mi mundo</h3>
+    <p>Un espacio para mis ideas, experimentos, proyectos y visión de futuro.</p>
+    <div class="tags" style="justify-content:center"><span class="tag">Artificial Intelligence</span><span class="tag">Innovation</span><span class="tag">Entrepreneurship</span></div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Laboratorio digital</div><h2>Mis <span class="gradient">proyectos</span></h2><p>Una selección de ideas y emprendimientos. Los enlaces a GitHub se pueden conectar a tus repositorios reales cuando los publiques.</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-icon">🤖</div><h3>Proyecto JARVIS</h3><p>Concepto de asistente inteligente con interacción por voz, automatización y una experiencia personal inspirada en los asistentes futuristas.</p><div class="tags"><span class="tag">IA</span><span class="tag">Android</span><span class="tag">Voice Assistant</span></div><div class="card-links"><a href="https://github.com/" target="_blank" rel="noopener">Ver repositorio ↗</a></div></article>
+      <article class="card"><div class="card-icon">💧</div><h3>Vital TioYacu</h3><p>Marca de agua de mesa y proyecto empresarial enfocado en calidad, distribución, identidad de marca y crecimiento.</p><div class="tags"><span class="tag">Emprendimiento</span><span class="tag">Branding</span></div><div class="card-links"><a href="https://github.com/" target="_blank" rel="noopener">Ver proyecto ↗</a></div></article>
+      <article class="card"><div class="card-icon">🧊</div><h3>VasMar · Hielo en cubos</h3><p>División de hielo en cubos, con visión de ampliar la oferta, fortalecer la marca y optimizar procesos comerciales.</p><div class="tags"><span class="tag">Negocios</span><span class="tag">Operaciones</span></div><div class="card-links"><a href="https://github.com/" target="_blank" rel="noopener">Ver proyecto ↗</a></div></article>
+      <article class="card"><div class="card-icon">🌿</div><h3>OrchidYaku</h3><p>Concepto de marca de agua inspirado en la naturaleza, las orquídeas, los ríos y la cultura amazónica.</p><div class="tags"><span class="tag">Marca</span><span class="tag">Naturaleza</span></div><div class="card-links"><a href="https://github.com/" target="_blank" rel="noopener">Ver proyecto ↗</a></div></article>
+      <article class="card"><div class="card-icon">⚡</div><h3>TioYacu H2</h3><p>Idea de investigación experimental sobre hidrógeno como combustible y alternativas de movilidad. Proyecto conceptual que requiere validación científica y de seguridad.</p><div class="tags"><span class="tag">Investigación</span><span class="tag">Energía</span></div><div class="card-links"><a href="https://github.com/" target="_blank" rel="noopener">Ver proyecto ↗</a></div></article>
+      <article class="card"><div class="card-icon">🧠</div><h3>Ideas con Inteligencia Artificial</h3><p>Exploración de herramientas y servicios basados en IA para crear soluciones digitales, automatizar tareas y desarrollar nuevas oportunidades.</p><div class="tags"><span class="tag">Machine Learning</span><span class="tag">Automatización</span></div><div class="card-links"><a href="https://github.com/" target="_blank" rel="noopener">Ver repositorio ↗</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">La persona detrás de las ideas</div><h2>Sobre <span class="gradient">mí</span></h2></div>
+    <div class="about">
+      <div class="panel"><h3>Mi visión</h3><p>Me veo como una persona curiosa, perseverante y orientada al futuro. Me gusta aprender, explorar nuevas tecnologías, emprender y buscar formas de convertir ideas ambiciosas en proyectos concretos. Creo en el esfuerzo, la innovación y el progreso junto a mi familia y comunidad.</p></div>
+      <div class="panel"><h3>Lo que me mueve</h3><ul><li>Crear y hacer crecer negocios.</li><li>Aprender sobre IA y tecnología.</li><li>Diseñar proyectos que resuelvan problemas.</li><li>Alcanzar independencia financiera.</li><li>Construir un futuro mejor y dejar una huella positiva.</li></ul></div>
+    </div>
+    <div class="panel" style="margin-top:20px"><p class="quote">“No quiero limitarme a vivir en el mundo que existe. Quiero contribuir a crear el mundo que imagino.”</p></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact"><div><div class="eyebrow">Conectemos</div><h2>¿Tienes una idea o proyecto?</h2><p style="color:var(--muted)">Estoy abierto a aprender, colaborar y construir cosas nuevas.</p></div><div class="actions"><a class="btn primary" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="mailto:tu-correo@ejemplo.com">Escríbeme ✉</a></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Anthony · Portafolio personal</span><span>Diseñado con visión de futuro ✦</span></div></footer>
+<button id="top" aria-label="Volver arriba">↑</button>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const topBtn=document.getElementById('top');
+window.addEventListener('scroll',()=>{topBtn.style.display=window.scrollY>450?'block':'none'});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
