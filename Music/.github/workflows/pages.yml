@@ -1,4 +1,4 @@
-name: Publicar Music Premium en GitHub Pages
+name: Publicar Music en GitHub Pages
 on:
   push:
     branches: [ main ]
