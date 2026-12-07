@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Premium</title>
+
+<script src="https://cdn.jsdelivr.net/npm/jsmediatags@3.9.7/dist/jsmediatags.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #09090f;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.player {
+    max-width: 1050px;
+    margin: auto;
+    background: linear-gradient(145deg, #171725, #0e0e17);
+    border: 1px solid #29293d;
+    border-radius: 25px;
+    padding: 28px;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.status {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.cover {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 20px;
+    background: #252535;
+    box-shadow: 0 15px 45px #0008;
+}
+
+.song-info {
+    margin-top: 22px;
+}
+
+.song-info h2 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.song-info p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+.controls {
+    margin-top: 30px;
+}
+
+.progress {
+    width: 100%;
+    accent-color: #a855f7;
+    cursor: pointer;
+}
+
+.times {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.buttons button {
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 25px;
+}
+
+.buttons .play {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 0 25px #9333ea55;
+}
+
+.volume {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.volume input {
+    width: 100px;
+    accent-color: #a855f7;
+}
+
+.playlist {
+    background: #11111b;
+    border-radius: 18px;
+    padding: 20px;
+    height: 550px;
+    overflow-y: auto;
+}
+
+.playlist h3 {
+    margin-bottom: 20px;
+}
+
+.search {
+    width: 100%;
+    background: #222232;
+    border: 1px solid #33334a;
+    padding: 12px;
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.track:hover {
+    background: #252538;
+}
+
+.track.active {
+    background: #7c3aed33;
+    border: 1px solid #9333ea55;
+}
+
+.track img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #252535;
+}
+
+.track-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-info strong,
+.track-info small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-info small {
+    color: #999;
+    margin-top: 5px;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:700px) {
+    body { padding: 10px; }
+    .player { padding: 18px; }
+    .content { grid-template-columns: 1fr; }
+    .playlist { height: 350px; }
+    .logo { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+    <div class="header">
+        <div class="logo">MUSIC<span> PREMIUM</span></div>
+        <div class="status">● BIBLIOTECA MUSICAL</div>
+    </div>
+
+    <div class="content">
+
+        <div class="current">
+            <img id="cover" class="cover"
+                 src="https://placehold.co/600x600/171725/ffffff?text=MUSIC">
+
+            <div class="song-info">
+                <h2 id="title">Selecciona una canción</h2>
+                <p id="artist">Tu música, tu mundo</p>
+            </div>
+
+            <div class="controls">
+                <input id="progress" class="progress"
+                       type="range" value="0" min="0" max="100">
+
+                <div class="times">
+                    <span id="currentTime">00:00</span>
+                    <span id="duration">00:00</span>
+                </div>
+
+                <div class="buttons">
+                    <button onclick="previous()">⏮</button>
+                    <button id="playBtn" class="play"
+                            onclick="togglePlay()">▶</button>
+                    <button onclick="next()">⏭</button>
+                </div>
+
+                <div class="volume">
+                    🔊 <input id="volume" type="range"
+                              min="0" max="1" step="0.01" value="0.8">
+                </div>
+            </div>
+        </div>
+
+        <div class="playlist">
+            <h3>Tu biblioteca ♫</h3>
+            <input class="search" id="search"
+                   placeholder="Buscar canción o artista...">
+            <div id="tracks">Cargando música...</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        MUSIC PREMIUM · Tu colección musical
+    </div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const cover = document.getElementById("cover");
+const title = document.getElementById("title");
+const artist = document.getElementById("artist");
+const playBtn = document.getElementById("playBtn");
+const tracksBox = document.getElementById("tracks");
+const progress = document.getElementById("progress");
+
+let songs = [];
+let current = 0;
+let playing = false;
+
+const fallback =
+"https://placehold.co/600x600/171725/ffffff?text=MUSIC";
+
+function formatTime(seconds) {
+    if (!isFinite(seconds)) return "00:00";
+    let m = Math.floor(seconds / 60);
+    let s = Math.floor(seconds % 60);
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+async function loadSongs() {
+    try {
+        const response = await fetch("music.php?t=" + Date.now());
+        songs = await response.json();
+
+        if (!songs.length) {
+            tracksBox.innerHTML = "Agrega archivos MP3 a la carpeta Music.";
+            return;
+        }
+
+        renderPlaylist();
+        loadSong(0);
+    } catch (error) {
+        tracksBox.innerHTML = "No se pudo cargar la biblioteca.";
+    }
+}
+
+function renderPlaylist(filter = "") {
+    tracksBox.innerHTML = "";
+
+    songs.forEach((song, index) => {
+        const name = song.name.toLowerCase();
+
+        if (!name.includes(filter.toLowerCase())) return;
+
+        const item = document.createElement("div");
+        item.className = "track" + (index === current ? " active" : "");
+
+        item.innerHTML = `
+            <img id="thumb${index}" src="${fallback}">
+            <div class="track-info">
+                <strong>${escapeHTML(song.title)}</strong>
+                <small>${escapeHTML(song.artist)}</small>
+            </div>
+            <span>♫</span>
+        `;
+
+        item.onclick = () => loadSong(index, true);
+        tracksBox.appendChild(item);
+
+        readCover(song, index);
+    });
+}
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function readCover(song, index) {
+    if (song.cover) {
+        applyCover(song.cover, index);
+        return;
+    }
+
+    jsmediatags.read(song.url, {
+        onSuccess: function(tag) {
+            const picture = tag.tags.picture;
+
+            if (picture) {
+                const bytes = picture.data;
+                let binary = "";
+
+                bytes.forEach(byte => {
+                    binary += String.fromCharCode(byte);
+                });
+
+                const image = "data:" + picture.format +
+                             ";base64," + btoa(binary);
+
+                song.cover = image;
+                applyCover(image, index);
+            }
+
+            if (tag.tags.title) song.title = tag.tags.title;
+            if (tag.tags.artist) song.artist = tag.tags.artist;
+
+            const thumb = document.getElementById("thumb" + index);
+
+            if (thumb) {
+                thumb.src = song.cover || fallback;
+            }
+
+            if (index === current) {
+                title.textContent = song.title;
+                artist.textContent = song.artist;
+            }
+        },
+        onError: function() {}
+    });
+}
+
+function applyCover(image, index) {
+    const thumb = document.getElementById("thumb" + index);
+    if (thumb) thumb.src = image;
+
+    if (index === current) cover.src = image;
+}
+
+function loadSong(index, autoplay = false) {
+    if (!songs.length) return;
+
+    current = (index + songs.length) % songs.length;
+
+    const song = songs[current];
+
+    audio.src = song.url;
+    title.textContent = song.title;
+    artist.textContent = song.artist;
+    cover.src = song.cover || fallback;
+
+    renderPlaylist(document.getElementById("search").value);
+
+    if (autoplay) {
+        audio.play();
+        playing = true;
+        playBtn.textContent = "❚❚";
+    } else {
+        playing = false;
+        playBtn.textContent = "▶";
+    }
+}
+
+function togglePlay() {
+    if (!audio.src && songs.length) loadSong(current);
+
+    if (playing) {
+        audio.pause();
+        playing = false;
+        playBtn.textContent = "▶";
+    } else {
+        audio.play();
+        playing = true;
+        playBtn.textContent = "❚❚";
+    }
+}
+
+function next() {
+    loadSong(current + 1, true);
+}
+
+function previous() {
+    if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+    } else {
+        loadSong(current - 1, true);
+    }
+}
+
+audio.onended = next;
+
+audio.ontimeupdate = () => {
+    if (!audio.duration) return;
+
+    progress.value = (audio.currentTime / audio.duration) * 100;
+
+    document.getElementById("currentTime").textContent =
+        formatTime(audio.currentTime);
+
+    document.getElementById("duration").textContent =
+        formatTime(audio.duration);
+};
+
+progress.oninput = () => {
+    if (audio.duration) {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+    }
+};
+
+document.getElementById("volume").oninput = event => {
+    audio.volume = event.target.value;
+};
+
+document.getElementById("search").oninput = event => {
+    renderPlaylist(event.target.value);
+};
+
+loadSongs();
+</script>
+
+</body>
+</html>
